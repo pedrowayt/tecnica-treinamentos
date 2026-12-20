@@ -32,3 +32,15 @@
 .hero-media-note span{display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(24,187,134,.13)}
 @media(max-width:850px){.hero-media{justify-self:center;width:min(100%,520px);margin-top:28px}.hero-media-frame{aspect-ratio:.84}.hero-media-note{right:4px}}
 @media(max-width:560px){.hero-media{width:min(100%,360px);padding-bottom:28px}.hero-media-frame{border-radius:22px;aspect-ratio:.75}.hero-photo-badge{left:17px;right:17px;bottom:17px}.hero-photo-badge strong{font-size:1.12rem}.hero-media-note{font-size:.65rem;right:0}}
+
+/* The new course banner already contains its own title and brand lockup. */
+.hero-media{width:min(100%,540px)}
+.hero-media-frame{aspect-ratio:16 / 9;border-radius:24px;background:#fff}
+.hero-photo{object-fit:contain;object-position:center;background:#fff}
+.hero-media-frame::after{display:none}
+.hero-photo-badge{display:none}
+@media(max-width:850px){.hero-media{width:min(100%,620px)}}
+@media(max-width:560px){.hero-media{width:min(100%,360px)}.hero-media-frame{aspect-ratio:16 / 9;border-radius:18px}}
+
+.detail-purchase-link{margin-top:21px;font-size:.78rem;padding:12px 15px}
+.access-purchase-link{color:#087452;font-weight:700;text-decoration:underline;text-underline-offset:3px}
