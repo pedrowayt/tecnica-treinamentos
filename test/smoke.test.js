@@ -25,9 +25,14 @@ test.after(() => serverProcess?.kill());
 test('serve o site público e o painel administrativo', async () => {
   const home = await fetch(`http://127.0.0.1:${port}/`);
   const admin = await fetch(`http://127.0.0.1:${port}/admin.html`);
+  const trainingAudio = await fetch(`http://127.0.0.1:${port}/assets/como-funciona-o-treinamento.mp3`);
   assert.equal(home.status, 200);
   assert.equal(admin.status, 200);
-  assert.match(await home.text(), /Técnica Treinamentos/);
+  assert.equal(trainingAudio.status, 200);
+  assert.match(trainingAudio.headers.get('content-type') || '', /^audio\/mpeg/);
+  const homeHtml = await home.text();
+  assert.match(homeHtml, /Técnica Treinamentos/);
+  assert.match(homeHtml, /id="trainingAudio"/);
   assert.match(await admin.text(), /Painel administrativo/);
 });
 

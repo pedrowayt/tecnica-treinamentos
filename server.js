@@ -8,7 +8,7 @@ const port = Number(process.env.PORT || 3000);
 const root = __dirname;
 const maxBodyBytes = 1024 * 1024;
 const activeEnrollmentStatuses = ['reserved', 'confirmed', 'needs_review'];
-const mimeTypes = { '.css': 'text/css; charset=utf-8', '.csv': 'text/csv; charset=utf-8', '.html': 'text/html; charset=utf-8', '.jpg': 'image/jpeg', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
+const mimeTypes = { '.css': 'text/css; charset=utf-8', '.csv': 'text/csv; charset=utf-8', '.html': 'text/html; charset=utf-8', '.jpg': 'image/jpeg', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.mp3': 'audio/mpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
 
 function normalizeEmail(value) { return String(value || '').trim().toLowerCase(); }
 function hash(value) { return crypto.createHash('sha256').update(value).digest('hex'); }

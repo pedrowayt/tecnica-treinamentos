@@ -200,3 +200,18 @@ a:focus-visible,button:focus-visible{outline:3px solid rgba(22,139,208,.45);outl
   .hero--cover-first .hero-copy{padding:72px 0 106px}
   .hero--cover-first .hero-media-note{right:18px;bottom:20px}
 }
+
+/* Audio explainer placed before the schedule, at the decision point. */
+.how-lede{color:#c2d9dc;font-size:.94rem;line-height:1.55;margin:19px 0 25px;max-width:420px}
+.audio-player{background:rgba(255,255,255,.09);border:1px solid rgba(202,239,229,.2);border-radius:14px;padding:17px 18px}
+.audio-label{color:#effcf8;font-size:.78rem;font-weight:700;margin:0 0 11px}
+.audio-player audio{display:block;width:100%;height:42px}
+.audio-meta{color:#aec8ca;font-size:.7rem;margin:9px 0 0}
+.audio-summary{border-bottom:1px solid rgba(202,239,229,.25);color:#c2d9dc;font-size:.82rem;line-height:1.5;padding:14px 0}
+.audio-summary summary{color:var(--mint);cursor:pointer;font-weight:700}
+.audio-summary p{margin:12px 0 0}
+.how-cta{margin-top:22px}
+
+@media(max-width:850px){
+  .how-lede{max-width:560px}
+}
