@@ -236,3 +236,36 @@ a:focus-visible,button:focus-visible{outline:3px solid rgba(22,139,208,.45);outl
 .modal-close{display:grid;place-items:center}
 .modal-close .icon{width:17px;height:17px}
 .success-icon .icon{width:30px;height:30px}
+/* Transparent home navigation: the header sits over the hero and gains a solid surface after scrolling. */
+.site-header{position:sticky;top:0;z-index:50;margin-bottom:-78px;background:transparent;border-bottom-color:transparent;box-shadow:none;color:#fff;transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease}
+.site-header.is-scrolled,.site-header.menu-is-open{background:rgba(248,251,250,.96);border-bottom-color:rgba(22,139,208,.18);box-shadow:0 8px 25px rgba(6,45,69,.08);backdrop-filter:blur(14px);color:var(--navy)}
+.menu-toggle{display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.72);border-radius:999px;padding:10px 14px 10px 16px;background:rgba(6,45,69,.16);color:inherit;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.menu-toggle:hover,.menu-toggle:focus-visible{background:rgba(134,228,193,.16);border-color:var(--mint)}
+.site-header.is-scrolled .menu-toggle,.site-header.menu-is-open .menu-toggle{border-color:rgba(6,45,69,.22);background:transparent}
+.menu-toggle__icon{display:grid;gap:4px;width:20px}
+.menu-toggle__icon i{display:block;height:2px;border-radius:4px;background:currentColor;transition:transform .2s ease,opacity .2s ease}
+.menu-is-open .menu-toggle__icon i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-is-open .menu-toggle__icon i:nth-child(2){opacity:0}
+.menu-is-open .menu-toggle__icon i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.menu-backdrop{position:fixed;inset:0;z-index:0;background:rgba(2,20,29,.55);opacity:0;pointer-events:none;transition:opacity .25s ease}
+.menu-is-open .menu-backdrop{opacity:1;pointer-events:auto}
+.menu-panel{position:fixed;z-index:1;top:0;right:0;bottom:0;width:min(430px,100vw);padding:29px max(24px,4vw) 32px;background:linear-gradient(145deg,#062d45,#0b6389);color:#effcf8;box-shadow:-20px 0 55px rgba(2,20,29,.2);transform:translateX(102%);transition:transform .3s ease;visibility:hidden}
+.menu-is-open .menu-panel{transform:translateX(0);visibility:visible}
+.menu-panel__head{display:flex;align-items:center;justify-content:space-between;color:var(--mint);font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.menu-close{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(202,239,229,.35);border-radius:50%;background:transparent;color:inherit}
+.menu-close:hover,.menu-close:focus-visible{background:rgba(134,228,193,.14);border-color:var(--mint)}
+.menu-links{display:grid;gap:0;margin-top:58px}
+.menu-links a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid rgba(202,239,229,.2);font:600 clamp(1.25rem,3vw,1.65rem)/1.1 'Space Grotesk',sans-serif;letter-spacing:-.04em}
+.menu-links a:hover,.menu-links a:focus-visible{color:var(--mint)}
+.menu-links a .icon{width:19px;height:19px;opacity:.7}
+.menu-links .menu-link--accent{margin-top:22px;padding:15px 17px;border:1px solid rgba(134,228,193,.55);border-radius:10px;color:var(--navy);background:var(--mint);font-size:1rem;letter-spacing:0}
+.menu-links .menu-link--accent:hover,.menu-links .menu-link--accent:focus-visible{color:var(--navy);background:#b6f5dc}
+.menu-panel__footer{position:absolute;right:max(24px,4vw);bottom:32px;left:max(24px,4vw);margin:0;color:#b9d8dc;font-size:.75rem}
+body.menu-is-open{overflow:hidden}
+@media(max-width:560px){.site-header{height:68px;margin-bottom:-68px}.menu-toggle{padding:9px 11px 9px 13px;gap:9px}.menu-toggle__label{font-size:.64rem}.menu-panel{padding-top:21px}.menu-links{margin-top:42px}.menu-links a{padding:15px 0;font-size:1.25rem}}
+/* Keep the home header transparent after the full visual theme cascade. */
+.site-header{position:sticky;top:0;z-index:50;margin-bottom:-78px;background:transparent;border-bottom-color:transparent;box-shadow:none;color:#fff;backdrop-filter:none}
+.site-header.is-scrolled,.site-header.menu-is-open{background:rgba(248,251,250,.96);border-bottom-color:rgba(22,139,208,.18);box-shadow:0 8px 25px rgba(6,45,69,.08);backdrop-filter:blur(14px);color:var(--navy)}
+.site-header .menu-toggle{border-color:rgba(255,255,255,.72);background:rgba(6,45,69,.16);color:inherit}
+.site-header.is-scrolled .menu-toggle,.site-header.menu-is-open .menu-toggle{border-color:rgba(6,45,69,.22);background:transparent}
+.site-header.menu-is-open{backdrop-filter:none}

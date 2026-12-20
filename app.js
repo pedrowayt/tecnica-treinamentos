@@ -22,6 +22,32 @@ const minorField = document.querySelector('#minorField');
 const minorFields = document.querySelector('#minorFields');
 const successState = document.querySelector('#successState');
 const enrollmentMessage = document.querySelector('#enrollmentMessage');
+const siteHeader = document.querySelector('.site-header');
+const menuToggle = document.querySelector('#menuToggle');
+const menuClose = document.querySelector('#menuClose');
+const menuBackdrop = document.querySelector('#menuBackdrop');
+const siteMenu = document.querySelector('#siteMenu');
+
+function setMenuOpen(isOpen) {
+  if (!siteHeader || !menuToggle || !siteMenu || !menuBackdrop) return;
+  siteHeader.classList.toggle('menu-is-open', isOpen);
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+  menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+  siteMenu.setAttribute('aria-hidden', String(!isOpen));
+  menuBackdrop.hidden = !isOpen;
+  document.body.classList.toggle('menu-is-open', isOpen);
+  if (isOpen) siteMenu.querySelector('a')?.focus();
+}
+
+menuToggle?.addEventListener('click', () => setMenuOpen(!siteHeader.classList.contains('menu-is-open')));
+menuClose?.addEventListener('click', () => setMenuOpen(false));
+menuBackdrop?.addEventListener('click', () => setMenuOpen(false));
+siteMenu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && siteHeader?.classList.contains('menu-is-open')) setMenuOpen(false);
+});
+window.addEventListener('scroll', () => siteHeader?.classList.toggle('is-scrolled', window.scrollY > 18), { passive: true });
+siteHeader?.classList.toggle('is-scrolled', window.scrollY > 18);
 
 function datePart(value) { return String(value || '').slice(0, 10); }
 function formatDate(value) { const [year, month, day] = datePart(value).split('-'); return `${day}/${month}/${year}`; }
