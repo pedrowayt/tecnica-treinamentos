@@ -27,18 +27,19 @@ function datePart(value) { return String(value || '').slice(0, 10); }
 function formatDate(value) { const [year, month, day] = datePart(value).split('-'); return `${day}/${month}/${year}`; }
 function formatRange(item) { return `${formatDate(item.startDate)} a ${formatDate(item.endDate)}`; }
 function fillOptionText(item) { return `Turma ${item.code} — ${formatRange(item)}${hasLiveScheduleData ? ` — ${item.available} vagas disponíveis` : ''}`; }
+function icon(name, className = 'icon icon--small') { return `<svg class="${className}" aria-hidden="true" focusable="false"><use href="#icon-${name}"></use></svg>`; }
 
 function renderSchedules() {
   scheduleList.innerHTML = schedules.map((item) => {
     const full = hasLiveScheduleData && Number(item.available) <= 0;
     const statusText = hasLiveScheduleData
-      ? `${item.filled} de ${item.capacity} vagas preenchidas • ${item.available} disponíveis`
-      : 'Formação a partir de 3 alunos • máximo de 6 participantes';
+      ? `${item.filled} de ${item.capacity} vagas preenchidas | ${item.available} disponíveis`
+      : 'Formação a partir de 3 alunos | máximo de 6 participantes';
     return `<article class="schedule-row ${full ? 'full-row' : ''}">
       <div class="date-box"><strong class="date-day">${item.code}</strong><span class="date-month">${item.month || ''}<span>${String(item.startDate).slice(0, 4)}</span></span></div>
-      <div class="schedule-course">Turma ${item.code}<small>${formatRange(item)} • segunda a sexta, 18h30 às 21h30</small></div>
+      <div class="schedule-course">Turma ${item.code}<small>${formatRange(item)} | segunda a sexta, 18h30 às 21h30</small></div>
       <div class="availability"><strong>${full ? 'Turma cheia' : 'Turma prevista'}</strong><div class="schedule-status">${statusText}</div></div>
-      <button class="button button-primary button-small schedule-action enroll-trigger" data-course="${courseName}" data-schedule="${item.id}" ${full ? 'disabled' : ''}>${full ? 'Turma cheia' : 'Escolher turma'} <span>↗</span></button>
+      <button class="button button-primary button-small schedule-action enroll-trigger" data-course="${courseName}" data-schedule="${item.id}" ${full ? 'disabled' : ''}>${full ? 'Turma cheia' : 'Escolher turma'} ${icon('arrow-up-right')}</button>
     </article>`;
   }).join('');
   document.querySelectorAll('.enroll-trigger').forEach((button) => button.addEventListener('click', () => openModal(button.dataset.course || courseName, button.dataset.schedule || '')));

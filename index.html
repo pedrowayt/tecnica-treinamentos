@@ -11,7 +11,23 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="announcement">Turmas presenciais previstas para 2027 <span>•</span> Faça sua pré-inscrição</div>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12" /></symbol>
+      <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m0 0 6-6m-6 6-6-6" /></symbol>
+      <symbol id="icon-arrow-down-right" viewBox="0 0 24 24"><path d="M5 5 19 19M19 7v12H7" /></symbol>
+      <symbol id="icon-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" /></symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></symbol>
+      <symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+      <symbol id="icon-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></symbol>
+      <symbol id="icon-badge-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m9 12 2 2 4-4M8 3.5 9 2l3 1 3-1 1 1.5 2.5 1 .2 1.8 1.8 1.8-.7 1.7.7 1.7-1.8 1.8-.2 1.8-2.5 1L15 22l-3-1-3 1-1-1.5-2.5-1-.2-1.8-1.8-1.8.7-1.7-.7-1.7 1.8-1.8.2-1.8 2.5-1Z" /></symbol>
+      <symbol id="icon-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18a2.1 2.1 0 0 0 3 3l5.3-5.3a5 5 0 0 0 6.4-6.4L14 12l-2-2 2.7-3.7Z" /><path d="m16 8 3-3M19 3l2 2" /></symbol>
+      <symbol id="icon-book-open" viewBox="0 0 24 24"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2H11a2 2 0 0 1 2 2v17a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 0 2 21.5v-17ZM22 4.5A2.5 2.5 0 0 0 19.5 2H13a2 2 0 0 0-2 2v17a2 2 0 0 1 2-2h6.5a2 2 0 0 1 2 2v-17Z" /></symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5" /><path d="M19.4 15a2 2 0 0 0 .4 2.2l.1.1-2.8 2.8-.1-.1a2 2 0 0 0-2.2-.4 2 2 0 0 0-1.2 1.8v.1h-4v-.1a2 2 0 0 0-1.2-1.8 2 2 0 0 0-2.2.4l-.1.1-2.8-2.8.1-.1A2 2 0 0 0 3.8 15 2 2 0 0 0 2 13.8h-.1v-4H2A2 2 0 0 0 3.8 8.6a2 2 0 0 0-.4-2.2l-.1-.1 2.8-2.8.1.1a2 2 0 0 0 2.2.4A2 2 0 0 0 9.6 2.2v-.1h4v.1a2 2 0 0 0 1.2 1.8 2 2 0 0 0 2.2-.4l.1-.1 2.8 2.8-.1.1a2 2 0 0 0-.4 2.2 2 2 0 0 0 1.8 1.2h.1v4h-.1a2 2 0 0 0-1.8 1.2Z" /></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+    </svg>
+
+    <div class="announcement">Turmas presenciais previstas para 2027 <span class="announcement-separator"><svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="#icon-dot"></use></svg></span> Faça sua pré-inscrição</div>
 
     <header class="site-header">
       <a class="brand" href="#inicio" aria-label="Técnica Treinamentos - início">
@@ -21,7 +37,7 @@
         <a href="#cursos">O curso</a>
         <a href="#agenda">Agenda</a>
         <a href="#resultados">Alunos</a>
-        <a href="https://www.instagram.com/tecnicatreinamentos/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        <a href="https://www.instagram.com/tecnicatreinamentos/" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></a>
         <a href="#detalhes">Local e valores</a>
       </nav>
       <a class="button button-small button-outline" href="#agenda">Ver turmas</a>
@@ -51,10 +67,10 @@
       </section>
 
       <section class="trust-strip">
-        <div><span class="trust-icon">01</span><strong>5 dias de curso</strong><small>15 horas presenciais</small></div>
-        <div><span class="trust-icon">◉</span><strong>Turmas de 3 a 6</strong><small>Acompanhamento próximo</small></div>
-        <div><span class="trust-icon">✓</span><strong>A partir de 13 anos</strong><small>Autorização para menores</small></div>
-        <div><span class="trust-icon">↗</span><strong>Certificado</strong><small>Entregue ao final</small></div>
+        <div><span class="trust-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calendar"></use></svg></span><strong>5 dias de curso</strong><small>15 horas presenciais</small></div>
+        <div><span class="trust-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-users"></use></svg></span><strong>Turmas de 3 a 6</strong><small>Acompanhamento próximo</small></div>
+        <div><span class="trust-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-shield-check"></use></svg></span><strong>A partir de 13 anos</strong><small>Autorização para menores</small></div>
+        <div><span class="trust-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-badge-check"></use></svg></span><strong>Certificado</strong><small>Entregue ao final</small></div>
       </section>
 
       <section class="section practice-showcase" id="experiencia">
@@ -76,27 +92,27 @@
         <div class="course-grid">
           <article class="course-card course-blue">
             <div class="course-top"><span class="course-number">01</span><span class="course-tag">Curso atual</span></div>
-            <div class="course-icon">⌁</div>
+            <div class="course-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-wrench"></use></svg></div>
             <h3>Manutenção<br />de Celulares</h3>
             <p>Fundamentos de bancada, desmontagem, componentes, medições, soldagem eletrônica e orientação para iniciar na profissão.</p>
-            <div class="course-meta"><span>● Básico</span><span>● 13+ anos</span></div>
-            <a class="course-link" href="#agenda">Ver calendário <span>↗</span></a>
+            <div class="course-meta"><span>Básico</span><span>13+ anos</span></div>
+            <a class="course-link" href="#agenda">Ver calendário <svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></a>
           </article>
           <article class="course-card course-green">
             <div class="course-top"><span class="course-number">02</span><span class="course-tag">EAD</span></div>
-            <div class="course-icon">⌘</div>
+            <div class="course-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-book-open"></use></svg></div>
             <h3>Formação<br />teórica</h3>
             <p>Aulas online pela Hotmart, com acesso imediato após a inscrição para você estudar no seu ritmo.</p>
-            <div class="course-meta"><span>● R$ 199,00</span><span>● Online</span></div>
-            <a class="course-link" href="https://pay.hotmart.com/P100454607W" target="_blank" rel="noopener noreferrer">Comprar etapa online <span>↗</span></a>
+            <div class="course-meta"><span>R$ 199,00</span><span>Online</span></div>
+            <a class="course-link" href="https://pay.hotmart.com/P100454607W" target="_blank" rel="noopener noreferrer">Comprar etapa online <svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></a>
           </article>
           <article class="course-card course-dark">
             <div class="course-top"><span class="course-number">03</span><span class="course-tag">Presencial</span></div>
-            <div class="course-icon">◌</div>
+            <div class="course-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-settings"></use></svg></div>
             <h3>Treinamento<br />prático</h3>
             <p>Uma semana em Palmas, de segunda a sexta, das 18h30 às 21h30, com prática de bancada e certificado.</p>
-            <div class="course-meta"><span>● 15 horas</span><span>● R$ 1.100,00</span></div>
-            <a class="course-link" href="#agenda">Escolher uma data <span>↗</span></a>
+            <div class="course-meta"><span>15 horas</span><span>R$ 1.100,00</span></div>
+            <a class="course-link" href="#agenda">Escolher uma data <svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></a>
           </article>
         </div>
       </section>
@@ -120,7 +136,7 @@
               <p>A formação combina uma etapa teórica online com cinco dias de prática presencial em Palmas, em turmas reduzidas e com acompanhamento próximo.</p>
               <p>Depois da prática, o aluno recebe certificado e orientações para montar sua primeira bancada e começar na profissão.</p>
             </details>
-            <a class="button button-primary how-cta" href="#agenda">Ver datas disponíveis <span>↘</span></a>
+            <a class="button button-primary how-cta" href="#agenda">Ver datas disponíveis <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-down-right"></use></svg></a>
           </div>
           <div class="steps">
             <div class="step"><span>01</span><div><h3>Formação teórica online</h3><p>Você recebe acesso à Hotmart e estuda no seu ritmo antes da etapa presencial.</p></div></div>
@@ -141,8 +157,8 @@
 
       <section class="section details-section" id="detalhes">
         <div class="details-grid">
-          <article class="detail-card detail-card-main"><p class="eyebrow">Investimento</p><h3>Comece pela teoria e avance para a prática.</h3><div class="price-line"><strong>R$ 1.299,00</strong><span>investimento total</span></div><p>R$ 199,00 pela etapa online + R$ 1.100,00 pela etapa presencial, com opção de parcelar a etapa presencial em até 10x de R$ 110,00 sem juros no cartão.</p><a class="button button-primary detail-purchase-link" href="https://pay.hotmart.com/P100454607W" target="_blank" rel="noopener noreferrer">Comprar etapa teórica — R$ 199,00 <span>↗</span></a></article>
-          <article class="detail-card"><p class="eyebrow">Onde acontece</p><h3>Palmas/TO</h3><p>Quadra 104 Sul, Rua SE 05, nº 23, Sala 01, Centro.</p><a class="course-link" href="https://www.google.com/maps/search/?api=1&query=T%C3%A9cnica+Treinamentos+Palmas+TO" target="_blank" rel="noopener">Abrir no Google Maps <span>↗</span></a></article>
+        <article class="detail-card detail-card-main"><p class="eyebrow">Investimento</p><h3>Comece pela teoria e avance para a prática.</h3><div class="price-line"><strong>R$ 1.299,00</strong><span>investimento total</span></div><p>R$ 199,00 pela etapa online + R$ 1.100,00 pela etapa presencial, com opção de parcelar a etapa presencial em até 10x de R$ 110,00 sem juros no cartão.</p><a class="button button-primary detail-purchase-link" href="https://pay.hotmart.com/P100454607W" target="_blank" rel="noopener noreferrer">Comprar etapa teórica — R$ 199,00 <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></a></article>
+          <article class="detail-card"><p class="eyebrow">Onde acontece</p><h3>Palmas/TO</h3><p>Quadra 104 Sul, Rua SE 05, nº 23, Sala 01, Centro.</p><a class="course-link" href="https://www.google.com/maps/search/?api=1&query=T%C3%A9cnica+Treinamentos+Palmas+TO" target="_blank" rel="noopener">Abrir no Google Maps <svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></a></article>
           <article class="detail-card"><p class="eyebrow">Importante</p><h3>Comece pela formação básica.</h3><p>Atualmente oferecemos o Curso Básico de Manutenção de Celulares. Treinamentos avançados de placas e microsoldagem ainda não estão disponíveis.</p></article>
         </div>
       </section>
@@ -182,7 +198,7 @@
             <p class="eyebrow">Bastidores e certificações</p>
             <h2>Acompanhe a Técnica <em>no Instagram.</em></h2>
             <p>Veja novas turmas, momentos de prática e histórias de alunos que transformaram conhecimento em profissão.</p>
-            <a class="button button-primary" href="https://www.instagram.com/tecnicatreinamentos/" target="_blank" rel="noopener noreferrer">Seguir @tecnicatreinamentos <span>↗</span></a>
+            <a class="button button-primary" href="https://www.instagram.com/tecnicatreinamentos/" target="_blank" rel="noopener noreferrer">Seguir @tecnicatreinamentos <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></a>
           </div>
           <div class="instagram-preview" aria-label="Fotos de bastidores e certificações da Técnica Treinamentos">
             <img src="assets/alunos/12-Foto-12.jpg" alt="Turma reunida com certificados" loading="lazy" />
@@ -194,11 +210,11 @@
 
       <section class="section final-cta">
         <div><p class="eyebrow">Escolha sua turma</p><h2>Seu próximo passo começa <em>agora.</em></h2></div>
-        <button class="button button-primary enroll-trigger" data-course="Curso Básico de Manutenção de Celulares">Fazer pré-inscrição <span>↗</span></button>
+        <button class="button button-primary enroll-trigger" data-course="Curso Básico de Manutenção de Celulares">Fazer pré-inscrição <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></button>
       </section>
     </main>
 
-    <footer class="site-footer"><div class="brand"><img class="brand-logo" src="assets/logo-tecnica.jpg" alt="Técnica Treinamento Técnico" /></div><p>Conhecimento que vira prática.</p><a class="footer-instagram" href="https://www.instagram.com/tecnicatreinamentos/" target="_blank" rel="noopener noreferrer">@tecnicatreinamentos ↗</a><span>© 2027 Técnica Treinamentos</span></footer>
+    <footer class="site-footer"><div class="brand"><img class="brand-logo" src="assets/logo-tecnica.jpg" alt="Técnica Treinamento Técnico" /></div><p>Conhecimento que vira prática.</p><a class="footer-instagram" href="https://www.instagram.com/tecnicatreinamentos/" target="_blank" rel="noopener noreferrer">@tecnicatreinamentos <svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></a><span>© 2027 Técnica Treinamentos</span></footer>
 
     <div class="whatsapp-float">
       <a class="whatsapp-float__link" href="https://wa.me/5563984095100?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20T%C3%A9cnica%20Treinamentos%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer" aria-label="Falar com a Técnica Treinamentos pelo WhatsApp">
@@ -211,13 +227,13 @@
 
     <div class="modal-backdrop" id="enrollmentModal" aria-hidden="true">
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <button class="modal-close" id="closeModal" aria-label="Fechar formulário">×</button>
+        <button class="modal-close" id="closeModal" aria-label="Fechar formulário"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-x"></use></svg></button>
         <div class="modal-heading"><p class="eyebrow">Pré-inscrição presencial</p><h2 id="modalTitle">Escolha sua turma.</h2><p>Preencha seus dados. A equipe confirma a turma conforme formação e disponibilidade.</p></div>
         <div id="accessGate">
-          <p class="access-intro">A inscrição presencial é liberada somente para alunos que já compraram a etapa teórica do curso pela Hotmart. Ainda não comprou? <a class="access-purchase-link" href="https://pay.hotmart.com/P100454607W" target="_blank" rel="noopener noreferrer">Comprar a etapa teórica por R$ 199,00 ↗</a></p>
+          <p class="access-intro">A inscrição presencial é liberada somente para alunos que já compraram a etapa teórica do curso pela Hotmart. Ainda não comprou? <a class="access-purchase-link" href="https://pay.hotmart.com/P100454607W" target="_blank" rel="noopener noreferrer">Comprar a etapa teórica por R$ 199,00 <svg class="icon icon--small" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></a></p>
           <form id="accessRequestForm">
             <label>E-mail usado na compra<input id="accessEmail" name="email" type="email" placeholder="voce@email.com" autocomplete="email" required /></label>
-            <button class="button button-primary button-full" type="submit">Enviar link de acesso <span>↗</span></button>
+            <button class="button button-primary button-full" type="submit">Enviar link de acesso <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></button>
             <p class="form-helper" id="accessMessage" role="status"></p>
           </form>
         </div>
@@ -231,10 +247,10 @@
           <div class="minor-fields" id="minorFields"><p class="minor-heading">Dados do responsável</p><div class="form-grid"><label>Nome do responsável<input name="guardianName" type="text" placeholder="Nome completo" /></label><label>CPF do responsável<input name="guardianCpf" type="text" inputmode="numeric" placeholder="000.000.000-00" /></label></div><label>Telefone do responsável<input name="guardianPhone" type="tel" placeholder="(00) 00000-0000" /></label><label class="check-label"><input name="authorization" type="checkbox" /> Declaro que apresentarei a autorização do responsável no dia do curso.</label></div>
           <label class="check-label privacy-check"><input name="privacy" type="checkbox" required /> Li e concordo com o uso dos meus dados para esta inscrição.</label>
           <p class="form-helper" id="enrollmentMessage" role="alert"></p>
-          <button class="button button-primary button-full" type="submit">Confirmar inscrição <span>↗</span></button>
+          <button class="button button-primary button-full" type="submit">Confirmar inscrição <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></button>
           <p class="form-helper">Seus dados ficam protegidos e serão usados apenas para organizar sua inscrição.</p>
         </form>
-        <div class="success-state" id="successState" hidden><div class="success-icon">✓</div><h2>Inscrição recebida!</h2><p id="successMessage">Sua pré-inscrição foi registrada. Nossa equipe entrará em contato para confirmar sua vaga.</p><button class="button button-primary button-full" id="successClose">Voltar para o site</button></div>
+        <div class="success-state" id="successState" hidden><div class="success-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-check"></use></svg></div><h2>Inscrição recebida!</h2><p id="successMessage">Sua pré-inscrição foi registrada. Nossa equipe entrará em contato para confirmar sua vaga.</p><button class="button button-primary button-full" id="successClose">Voltar para o site</button></div>
       </div>
     </div>
     <script src="app.js"></script>
