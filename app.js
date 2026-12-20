@@ -1,9 +1,18 @@
+const courseName = 'Curso Básico de Manutenção de Celulares';
 const schedules = [
-  { id: 'vidro-fev', date: '10', month: 'FEV', year: '2027', day: 'quarta', course: 'Troca de Vidro de iPhone', detail: '10 a 12 de fevereiro • 08h às 17h', total: 12, filled: 8 },
-  { id: 'smart-fev', date: '22', month: 'FEV', year: '2027', day: 'segunda', course: 'Manutenção de Smartphones', detail: '22 a 26 de fevereiro • 18h às 22h', total: 15, filled: 11 },
-  { id: 'eletronica-mar', date: '06', month: 'MAR', year: '2027', day: 'sábado', course: 'Eletrônica na Prática', detail: '06 e 07 de março • 08h às 17h', total: 12, filled: 5 },
-  { id: 'vidro-mar', date: '15', month: 'MAR', year: '2027', day: 'segunda', course: 'Troca de Vidro de iPhone', detail: '15 a 17 de março • 08h às 17h', total: 12, filled: 12 },
-];
+  ['01-jan','01','JAN','2027','11 a 15 de janeiro de 2027'], ['02-jan','02','JAN','2027','25 a 29 de janeiro de 2027'],
+  ['03-fev','03','FEV','2027','15 a 19 de fevereiro de 2027'], ['04-fev','04','FEV','2027','22 a 26 de fevereiro de 2027'],
+  ['05-mar','05','MAR','2027','08 a 12 de março de 2027'], ['06-mar','06','MAR','2027','29 de março a 02 de abril de 2027'],
+  ['07-abr','07','ABR','2027','12 a 16 de abril de 2027'], ['08-abr','08','ABR','2027','26 a 30 de abril de 2027'],
+  ['09-mai','09','MAI','2027','10 a 14 de maio de 2027'], ['10-mai','10','MAI','2027','31 de maio a 04 de junho de 2027'],
+  ['11-jun','11','JUN','2027','14 a 18 de junho de 2027'], ['12-jun','12','JUN','2027','28 de junho a 02 de julho de 2027'],
+  ['13-jul','13','JUL','2027','12 a 16 de julho de 2027'], ['14-jul','14','JUL','2027','26 a 30 de julho de 2027'],
+  ['15-ago','15','AGO','2027','09 a 13 de agosto de 2027'], ['16-ago','16','AGO','2027','23 a 27 de agosto de 2027'],
+  ['17-set','17','SET','2027','13 a 17 de setembro de 2027'], ['18-set','18','SET','2027','27 de setembro a 01 de outubro de 2027'],
+  ['19-out','19','OUT','2027','18 a 22 de outubro de 2027'], ['20-out','20','OUT','2027','25 a 29 de outubro de 2027'],
+  ['21-nov','21','NOV','2027','08 a 12 de novembro de 2027'], ['22-nov','22','NOV','2027','22 a 26 de novembro de 2027'],
+  ['23-dez','23','DEZ','2027','06 a 10 de dezembro de 2027'], ['24-dez','24','DEZ','2027','13 a 17 de dezembro de 2027'],
+].map(([id, number, month, year, range]) => ({ id, number, month, year, range, course: courseName }));
 
 const storageKey = 'tecnica-treinamentos-inscricoes';
 const storedEnrollments = JSON.parse(localStorage.getItem(storageKey) || '[]');
@@ -17,22 +26,16 @@ const minorFields = document.querySelector('#minorFields');
 const successState = document.querySelector('#successState');
 
 function currentSchedules() {
-  return schedules.map((item) => ({ ...item, filled: item.filled + storedEnrollments.filter((entry) => entry.scheduleId === item.id).length }));
+  return schedules.map((item) => ({ ...item, localInterests: storedEnrollments.filter((entry) => entry.scheduleId === item.id).length }));
 }
-
-function remaining(schedule) { return schedule.total - schedule.filled; }
 
 function renderSchedules() {
   scheduleList.innerHTML = currentSchedules().map((item) => {
-    const available = remaining(item);
-    const isFull = available <= 0;
-    const isAlmost = !isFull && available <= 3;
-    const percentage = Math.min((item.filled / item.total) * 100, 100);
-    return `<article class="schedule-row ${isFull ? 'full-row' : isAlmost ? 'almost-row' : ''}">
-      <div class="date-box"><strong class="date-day">${item.date}</strong><span class="date-month">${item.month}<span>${item.year}</span></span></div>
-      <div class="schedule-course">${item.course}<small>${item.detail}</small></div>
-      <div class="availability"><strong>${isFull ? 'Turma cheia' : `${available} ${available === 1 ? 'vaga disponível' : 'vagas disponíveis'}`}</strong><div class="bar"><i style="width:${percentage}%"></i></div></div>
-      <button class="button button-primary button-small schedule-action enroll-trigger" data-course="${item.course}" data-schedule="${item.id}" ${isFull ? 'disabled' : ''}>${isFull ? 'Lista encerrada' : 'Inscrever-se'} <span>↗</span></button>
+    return `<article class="schedule-row">
+      <div class="date-box"><strong class="date-day">${item.number}</strong><span class="date-month">${item.month}<span>${item.year}</span></span></div>
+      <div class="schedule-course">Turma ${item.number} <small>${item.range} • segunda a sexta, 18h30 às 21h30</small></div>
+      <div class="availability"><strong>Turma prevista</strong><div class="schedule-status">3 a 6 alunos • ${item.localInterests ? `${item.localInterests} pré-inscrição local` : 'confirmação após mínimo de alunos'}</div></div>
+      <button class="button button-primary button-small schedule-action enroll-trigger" data-course="${item.course}" data-schedule="${item.id}">Fazer pré-inscrição <span>↗</span></button>
     </article>`;
   }).join('');
   document.querySelectorAll('.enroll-trigger').forEach((button) => button.addEventListener('click', () => openModal(button.dataset.course || '', button.dataset.schedule || '')));
@@ -41,7 +44,7 @@ function renderSchedules() {
 function openModal(course = '', scheduleId = '') {
   const courseNames = [...new Set(schedules.map((item) => item.course))];
   courseField.innerHTML = '<option value="">Selecione o curso</option>' + courseNames.map((name) => `<option value="${name}">${name}</option>`).join('');
-  courseField.value = course;
+  courseField.value = course || courseName;
   populateScheduleOptions(course, scheduleId);
   form.hidden = false;
   successState.hidden = true;
@@ -52,8 +55,8 @@ function openModal(course = '', scheduleId = '') {
 }
 
 function populateScheduleOptions(course, selected = '') {
-  const available = currentSchedules().filter((item) => (!course || item.course === course) && remaining(item) > 0);
-  scheduleField.innerHTML = '<option value="">Selecione a data</option>' + available.map((item) => `<option value="${item.id}">${item.date}/${item.month}/${item.year} — ${remaining(item)} vagas</option>`).join('');
+  const available = currentSchedules().filter((item) => (!course || item.course === course));
+  scheduleField.innerHTML = '<option value="">Selecione a data</option>' + available.map((item) => `<option value="${item.id}">Turma ${item.number} — ${item.range}</option>`).join('');
   scheduleField.value = selected;
 }
 
@@ -74,8 +77,8 @@ form.addEventListener('submit', (event) => {
   event.preventDefault();
   const data = new FormData(form);
   const selected = currentSchedules().find((item) => item.id === data.get('schedule'));
-  if (!selected || remaining(selected) <= 0) {
-    alert('Essa turma acabou de atingir o limite de vagas. Escolha outra data.');
+  if (!selected) {
+    alert('Escolha uma turma para continuar.');
     renderSchedules();
     populateScheduleOptions(courseField.value);
     return;
@@ -88,7 +91,7 @@ form.addEventListener('submit', (event) => {
   form.reset();
   minorFields.classList.remove('is-visible');
   renderSchedules();
-  document.querySelector('#successMessage').textContent = `Sua pré-inscrição para ${selected.course}, em ${selected.date} de ${selected.month.toLowerCase()} de ${selected.year}, foi registrada. Nossa equipe entrará em contato para confirmar sua vaga.`;
+  document.querySelector('#successMessage').textContent = `Sua pré-inscrição para a Turma ${selected.number}, de ${selected.range}, foi registrada nesta prévia. A equipe deverá confirmar a formação da turma e a disponibilidade da vaga.`;
   form.hidden = true;
   successState.hidden = false;
 });
