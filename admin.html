@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Painel | Técnica Treinamentos</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <main class="admin-shell">
+      <header class="admin-header"><a href="/" class="brand"><img src="assets/logo-tecnica.jpg" alt="Técnica Treinamento Técnico" /></a><span>Painel administrativo</span></header>
+      <section class="login-card" id="loginView"><p class="eyebrow">Acesso restrito</p><h1>Entrar no painel</h1><p>Informe um e-mail autorizado para receber o link de acesso.</p><form id="adminAccessForm"><label>E-mail administrativo<input id="adminEmail" type="email" autocomplete="email" required /></label><button type="submit">Enviar link</button><p class="message" id="loginMessage" role="status"></p></form></section>
+      <section id="dashboardView" hidden>
+        <div class="dashboard-heading"><div><p class="eyebrow">Gestão das turmas</p><h1>Visão geral</h1></div><a class="secondary-button" href="/api/admin/enrollments/export.csv">Exportar alunos</a></div>
+        <div class="metrics" id="metrics"></div>
+        <section class="panel"><div class="panel-heading"><h2>Turmas</h2><button class="secondary-button" id="refreshButton">Atualizar</button></div><form class="schedule-form" id="scheduleForm"><input type="hidden" id="editScheduleId" /><label>Código<input id="scheduleCode" inputmode="numeric" placeholder="25" required /></label><label>Início<input id="scheduleStart" type="date" required /></label><label>Término<input id="scheduleEnd" type="date" required /></label><label>Vagas<input id="scheduleCapacity" type="number" min="1" value="6" required /></label><label>Mínimo<input id="scheduleMinimum" type="number" min="1" value="3" required /></label><button type="submit">Salvar turma</button><button type="button" class="secondary-button" id="clearScheduleForm">Limpar</button></form><div class="table-wrap"><table><thead><tr><th>Turma</th><th>Período</th><th>Alunos</th><th>Status</th><th>Ação</th></tr></thead><tbody id="scheduleTable"></tbody></table></div></section>
+        <section class="panel"><div class="panel-heading"><h2>Inscrições</h2></div><div class="table-wrap"><table><thead><tr><th>Aluno</th><th>Turma</th><th>Compra</th><th>Inscrição</th><th>Ação</th></tr></thead><tbody id="enrollmentTable"></tbody></table></div></section>
+      </section>
+    </main>
+    <script src="admin.js"></script>
+  </body>
+</html>
