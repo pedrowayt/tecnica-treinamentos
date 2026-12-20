@@ -25,15 +25,26 @@ test.after(() => serverProcess?.kill());
 test('serve o site público e o painel administrativo', async () => {
   const home = await fetch(`http://127.0.0.1:${port}/`);
   const admin = await fetch(`http://127.0.0.1:${port}/admin.html`);
+  const portal = await fetch(`http://127.0.0.1:${port}/portal.html`);
+  const portalCss = await fetch(`http://127.0.0.1:${port}/portal.css`);
+  const portalJs = await fetch(`http://127.0.0.1:${port}/portal.js`);
   const trainingAudio = await fetch(`http://127.0.0.1:${port}/assets/como-funciona-o-treinamento.mp3`);
   assert.equal(home.status, 200);
   assert.equal(admin.status, 200);
+  assert.equal(portal.status, 200);
+  assert.equal(portalCss.status, 200);
+  assert.equal(portalJs.status, 200);
   assert.equal(trainingAudio.status, 200);
   assert.match(trainingAudio.headers.get('content-type') || '', /^audio\/mpeg/);
   const homeHtml = await home.text();
   assert.match(homeHtml, /Técnica Treinamentos/);
   assert.match(homeHtml, /id="trainingAudio"/);
   assert.match(await admin.text(), /Painel administrativo/);
+  const portalHtml = await portal.text();
+  assert.match(portalHtml, /Área do aluno/);
+  assert.match(portalHtml, /portal-bottom-nav/);
+  assert.match(await portalCss.text(), /portal-bottom-nav/);
+  assert.match(await portalJs.text(), /api\/student\/overview/);
 });
 
 test('não libera a API de inscrição sem banco configurado', async () => {

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Área do aluno Técnica Treinamentos." />
+    <title>Área do aluno | Técnica Treinamentos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="portal.css" />
+  </head>
+  <body>
+    <div class="portal-shell">
+      <header class="portal-header">
+        <a class="portal-brand" href="/" aria-label="Voltar para o site da Técnica Treinamentos">
+          <img src="assets/logo-tecnica-transparente.png" alt="Técnica Treinamentos" />
+        </a>
+        <div class="portal-header-actions">
+          <span class="portal-header-label">Área do aluno</span>
+          <button class="logout-button" id="logoutButton" type="button" hidden>Sair</button>
+        </div>
+      </header>
+
+      <main class="portal-main">
+        <section class="access-view" id="accessView" aria-labelledby="accessTitle">
+          <div class="access-intro-block">
+            <p class="portal-eyebrow">Seu espaço de formação</p>
+            <h1 id="accessTitle">Acompanhe sua jornada na Técnica.</h1>
+            <p>Entre para consultar sua inscrição, os dados da sua turma e as próximas orientações.</p>
+          </div>
+          <form class="access-card" id="accessForm">
+            <div class="access-card-heading">
+              <span class="access-icon" aria-hidden="true">↗</span>
+              <div><h2>Entrar na área do aluno</h2><p>Use o mesmo e-mail informado na compra da etapa teórica.</p></div>
+            </div>
+            <label for="accessEmail">Seu e-mail</label>
+            <input id="accessEmail" type="email" autocomplete="email" placeholder="voce@email.com" required />
+            <button class="portal-button portal-button-primary" type="submit">Enviar link de acesso <span aria-hidden="true">→</span></button>
+            <p class="form-message" id="accessMessage" role="status"></p>
+            <p class="access-helper">O link é pessoal e expira em 15 minutos.</p>
+          </form>
+        </section>
+
+        <section class="dashboard-view" id="dashboardView" hidden aria-labelledby="dashboardTitle">
+          <div class="dashboard-topline">
+            <div>
+              <p class="portal-eyebrow">Bem-vindo de volta</p>
+              <h1 id="dashboardTitle">Olá, <span id="studentName">aluno</span>.</h1>
+              <p class="dashboard-subtitle">Aqui estão as informações mais importantes da sua formação.</p>
+            </div>
+            <div class="status-pill" id="topStatus"><span></span><span>Área ativa</span></div>
+          </div>
+
+          <section class="next-card" id="nextSection" aria-labelledby="nextTitle">
+            <div class="next-card-copy">
+              <p class="card-eyebrow">Próximo passo</p>
+              <h2 id="nextTitle">Sua inscrição está sendo preparada.</h2>
+              <p id="nextDescription">Escolha uma turma para continuar sua formação presencial.</p>
+              <a class="portal-button portal-button-light" id="chooseClassLink" href="/#agenda">Ver turmas disponíveis <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="next-card-mark" aria-hidden="true"><strong id="classNumber">—</strong><span>turma</span></div>
+          </section>
+
+          <div class="info-grid">
+            <article class="info-card" id="enrollmentCard">
+              <div class="info-card-heading"><span class="info-icon info-icon-green" aria-hidden="true">✓</span><div><p class="card-eyebrow">Minha inscrição</p><h2 id="enrollmentStatus">Aguardando turma</h2></div></div>
+              <p id="enrollmentDetail">Você ainda não escolheu uma data para a prática presencial.</p>
+              <a class="card-link" id="enrollmentLink" href="/#agenda">Escolher uma turma <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="info-card" id="theoryCard">
+              <div class="info-card-heading"><span class="info-icon info-icon-blue" aria-hidden="true">01</span><div><p class="card-eyebrow">Etapa teórica</p><h2 id="theoryStatus">Compra aprovada</h2></div></div>
+              <p id="theoryDetail">Seu acesso à formação teórica está vinculado a este e-mail.</p>
+              <span class="card-note">Conteúdo online pela Hotmart</span>
+            </article>
+          </div>
+
+          <section class="details-section" id="turma" aria-labelledby="classTitle">
+            <div class="section-heading-portal"><div><p class="portal-eyebrow">Informações da turma</p><h2 id="classTitle">Prepare-se para a prática.</h2></div><p id="classHint">As informações da turma aparecerão aqui após a confirmação.</p></div>
+            <div class="details-grid-portal" id="classDetails">
+              <div class="detail-item"><span class="detail-label">Período</span><strong id="classDates">A definir</strong></div>
+              <div class="detail-item"><span class="detail-label">Horário</span><strong id="classTimes">18h30 às 21h30</strong></div>
+              <div class="detail-item"><span class="detail-label">Local</span><strong>Palmas/TO</strong><small>Quadra 104 Sul, Rua SE 05</small></div>
+            </div>
+          </section>
+
+          <section class="resources-section" id="materiais" aria-labelledby="resourcesTitle">
+            <div class="section-heading-portal"><div><p class="portal-eyebrow">Apoio ao aluno</p><h2 id="resourcesTitle">Tudo para acompanhar bem.</h2></div></div>
+            <div class="resource-grid">
+              <article class="resource-card"><span aria-hidden="true">▣</span><div><h3>Materiais do curso</h3><p>Os materiais e orientações serão liberados pela equipe conforme sua etapa.</p></div><span class="resource-state">Em breve</span></article>
+              <article class="resource-card"><span aria-hidden="true">?</span><div><h3>Precisa de ajuda?</h3><p>Fale com a equipe para tirar dúvidas sobre sua inscrição e sua turma.</p></div><a class="resource-action" href="https://wa.me/5563984095100?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20na%20%C3%81rea%20do%20Aluno." target="_blank" rel="noopener noreferrer">Falar com a equipe ↗</a></article>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <nav class="portal-bottom-nav" aria-label="Navegação da área do aluno">
+        <a class="is-active" href="#dashboardView"><span aria-hidden="true">⌂</span><small>Início</small></a>
+        <a href="#turma"><span aria-hidden="true">▦</span><small>Minha turma</small></a>
+        <a href="#materiais"><span aria-hidden="true">▣</span><small>Materiais</small></a>
+        <a href="https://wa.me/5563984095100?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20na%20%C3%81rea%20do%20Aluno." target="_blank" rel="noopener noreferrer"><span aria-hidden="true">?</span><small>Ajuda</small></a>
+      </nav>
+    </div>
+    <script src="portal.js"></script>
+  </body>
+</html>

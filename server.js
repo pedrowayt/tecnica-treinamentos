@@ -100,7 +100,7 @@ async function issueMagicLink({ email, purpose, purchaseId = null }) {
   const expiresAt = new Date(Date.now() + 15 * 60 * 1000);
   await query('DELETE FROM magic_tokens WHERE email = $1 AND purpose = $2 AND used_at IS NULL', [email, purpose]);
   await query('INSERT INTO magic_tokens (token_hash, purpose, email, purchase_id, expires_at) VALUES ($1, $2, $3, $4, $5)', [tokenHash, purpose, email, purchaseId, expiresAt]);
-  const target = purpose === 'admin_access' ? '/admin.html' : '/';
+  const target = purpose === 'admin_access' ? '/admin.html' : '/portal.html';
   const link = `${publicBaseUrl()}${target}?access_token=${encodeURIComponent(token)}`;
   const subject = purpose === 'admin_access' ? 'Acesso ao painel Técnica Treinamentos' : 'Acesse sua inscrição presencial';
   const html = `<p>Olá!</p><p>Acesse o link abaixo para continuar:</p><p><a href="${link}">${link}</a></p><p>Este link expira em 15 minutos.</p>`;
@@ -217,6 +217,62 @@ async function requireAdmin(request, response) {
   return session;
 }
 
+async function studentOverview(session) {
+  const result = await query(`
+    SELECT
+      st.name,
+      st.email,
+      st.phone,
+      hp.status AS purchase_status,
+      hp.theory_access,
+      hp.approved_at,
+      e.id AS enrollment_id,
+      e.status AS enrollment_status,
+      e.updated_at AS enrollment_updated_at,
+      s.id AS schedule_id,
+      s.code AS schedule_code,
+      s.course_name,
+      s.start_date,
+      s.end_date,
+      s.start_time,
+      s.end_time,
+      s.status AS schedule_status
+    FROM students st
+    LEFT JOIN LATERAL (
+      SELECT *
+      FROM hotmart_purchases
+      WHERE buyer_email = st.email
+      ORDER BY approved_at DESC NULLS LAST, created_at DESC
+      LIMIT 1
+    ) hp ON TRUE
+    LEFT JOIN enrollments e ON e.purchase_id = hp.id
+    LEFT JOIN schedules s ON s.id = e.schedule_id
+    WHERE st.id = $1
+    LIMIT 1
+  `, [session.student_id]);
+  const row = result.rows[0];
+  if (!row) throw Object.assign(new Error('Perfil do aluno não encontrado'), { statusCode: 404 });
+  return {
+    student: { name: row.name, email: row.email, phone: row.phone },
+    purchase: row.purchase_status ? { status: row.purchase_status, theoryAccess: row.theory_access, approvedAt: row.approved_at } : null,
+    enrollment: row.enrollment_id ? {
+      id: row.enrollment_id,
+      status: row.enrollment_status,
+      updatedAt: row.enrollment_updated_at,
+      schedule: row.schedule_id ? {
+        id: row.schedule_id,
+        code: row.schedule_code,
+        courseName: row.course_name,
+        startDate: row.start_date,
+        endDate: row.end_date,
+        startTime: String(row.start_time).slice(0, 5),
+        endTime: String(row.end_time).slice(0, 5),
+        status: row.schedule_status,
+      } : null,
+    } : null,
+  };
+}
+
 async function adminOverview() {
   const schedules = await scheduleRows();
   const enrollments = await query(`SELECT e.id, e.status, e.created_at, e.schedule_id, e.minor_authorized, st.name, st.email, st.phone, s.code, s.start_date, s.end_date, hp.id AS purchase_id, hp.status AS purchase_status, hp.transaction_id FROM enrollments e JOIN students st ON st.id = e.student_id JOIN schedules s ON s.id = e.schedule_id JOIN hotmart_purchases hp ON hp.id = e.purchase_id ORDER BY e.created_at DESC`);
@@ -249,6 +305,17 @@ async function handleApi(request, response, url) {
     const session = await getSession(request);
     if (!session) return sendError(response, 401, 'Acesso necessário');
     return sendJson(response, 200, { email: session.email, role: session.role, name: session.student_name });
+  }
+  if (request.method === 'GET' && pathname === '/api/student/overview') {
+    const session = await getSession(request);
+    if (!session || session.role !== 'student' || !session.student_id) return sendError(response, 401, 'Acesso necessário');
+    return sendJson(response, 200, await studentOverview(session));
+  }
+  if (request.method === 'POST' && pathname === '/api/student/logout') {
+    const rawToken = parseCookies(request.headers.cookie).tt_session;
+    if (rawToken) await query('DELETE FROM sessions WHERE token_hash = $1', [hash(rawToken)]);
+    response.setHeader('Set-Cookie', 'tt_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0');
+    return sendJson(response, 200, { ok: true });
   }
   if (request.method === 'POST' && pathname === '/api/enrollments') return createEnrollment(request, response);
   if (request.method === 'POST' && pathname === '/api/webhooks/hotmart') return hotmartWebhook(request, response);
