@@ -15,6 +15,8 @@
       <symbol id="icon-arrow-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12" /></symbol>
       <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m0 0 6-6m-6 6-6-6" /></symbol>
       <symbol id="icon-arrow-down-right" viewBox="0 0 24 24"><path d="M5 5 19 19M19 7v12H7" /></symbol>
+      <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+      <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
       <symbol id="icon-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" /></symbol>
       <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></symbol>
       <symbol id="icon-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
@@ -163,8 +165,31 @@
           <div><p class="eyebrow">Agenda de turmas</p><h2>Encontre uma data<br /><em>para começar.</em></h2></div>
           <p>Estas são as turmas previstas para 2027. A confirmação depende da formação mínima de 3 alunos e do limite de 6 participantes.</p>
         </div>
-        <div class="schedule-toolbar"><div class="legend"><span class="legend-dot available"></span>Turma prevista <span class="legend-dot almost"></span>Confirmação após mínimo de alunos</div><span class="schedule-note">Calendário oficial 2027</span></div>
-        <div class="schedule-list" id="scheduleList"></div>
+        <div class="schedule-layout">
+          <div class="calendar-card">
+            <div class="calendar-card__header">
+              <div>
+                <p class="calendar-card__eyebrow">Calendário oficial</p>
+                <h3 id="calendarTitle">Janeiro 2027</h3>
+              </div>
+              <div class="calendar-nav" aria-label="Navegar pelos meses">
+                <button class="calendar-nav__button" id="calendarPrev" type="button" aria-label="Mês anterior"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-left"></use></svg></button>
+                <button class="calendar-nav__button" id="calendarNext" type="button" aria-label="Próximo mês"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chevron-right"></use></svg></button>
+              </div>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true"><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span><span>dom</span></div>
+            <div class="calendar-grid" id="scheduleCalendar" role="grid" aria-labelledby="calendarTitle"></div>
+            <div class="calendar-card__footer"><span class="calendar-legend-dot"></span><span>Semana de treinamento</span><span class="calendar-card__hint">Clique na turma para se inscrever</span></div>
+          </div>
+          <aside class="upcoming-card" aria-labelledby="upcomingTitle">
+            <div class="upcoming-card__header">
+              <div><p class="calendar-card__eyebrow">Para você se organizar</p><h3 id="upcomingTitle">Próximos treinamentos</h3></div>
+              <span class="upcoming-count" id="upcomingCount">5 datas</span>
+            </div>
+            <div class="upcoming-list" id="upcomingScheduleList"></div>
+            <p class="upcoming-card__note"><span class="calendar-legend-dot"></span> Turmas previstas para 2027 · mínimo de 3 alunos</p>
+          </aside>
+        </div>
       </section>
 
       <section class="section details-section" id="detalhes">

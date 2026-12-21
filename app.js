@@ -10,7 +10,13 @@ const fallbackSchedules = [
 
 let schedules = fallbackSchedules;
 let hasLiveScheduleData = false;
-const scheduleList = document.querySelector('#scheduleList');
+let calendarDate = new Date(2027, 0, 1);
+const scheduleCalendar = document.querySelector('#scheduleCalendar');
+const calendarTitle = document.querySelector('#calendarTitle');
+const calendarPrev = document.querySelector('#calendarPrev');
+const calendarNext = document.querySelector('#calendarNext');
+const upcomingScheduleList = document.querySelector('#upcomingScheduleList');
+const upcomingCount = document.querySelector('#upcomingCount');
 const modal = document.querySelector('#enrollmentModal');
 const accessGate = document.querySelector('#accessGate');
 const accessForm = document.querySelector('#accessRequestForm');
@@ -50,25 +56,87 @@ window.addEventListener('scroll', () => siteHeader?.classList.toggle('is-scrolle
 siteHeader?.classList.toggle('is-scrolled', window.scrollY > 18);
 
 function datePart(value) { return String(value || '').slice(0, 10); }
+function parseLocalDate(value) { const [year, month, day] = datePart(value).split('-').map(Number); return new Date(year, month - 1, day); }
+function dateKey(value) { const date = value instanceof Date ? value : parseLocalDate(value); return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; }
 function formatDate(value) { const [year, month, day] = datePart(value).split('-'); return `${day}/${month}/${year}`; }
 function formatRange(item) { return `${formatDate(item.startDate)} a ${formatDate(item.endDate)}`; }
+function formatLongRange(item) {
+  const start = parseLocalDate(item.startDate);
+  const end = parseLocalDate(item.endDate);
+  const month = new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(end);
+  if (start.getMonth() === end.getMonth()) return `${start.getDate()} a ${end.getDate()} de ${month}`;
+  const startMonth = new Intl.DateTimeFormat('pt-BR', { month: 'short' }).format(start).replace('.', '');
+  return `${start.getDate()} de ${startMonth} a ${end.getDate()} de ${month}`;
+}
 function fillOptionText(item) { return `Turma ${item.code} — ${formatRange(item)}${hasLiveScheduleData ? ` — ${item.available} vagas disponíveis` : ''}`; }
 function icon(name, className = 'icon icon--small') { return `<svg class="${className}" aria-hidden="true" focusable="false"><use href="#icon-${name}"></use></svg>`; }
+function escapeHtml(value) { return String(value ?? '').replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character])); }
+function todayStart() { const now = new Date(); return new Date(now.getFullYear(), now.getMonth(), now.getDate()); }
+function scheduleIsFull(item) { return hasLiveScheduleData && Number(item.available) <= 0; }
+function scheduleStatus(item) {
+  if (scheduleIsFull(item)) return 'Turma cheia';
+  if (item.status === 'confirmed') return 'Turma confirmada';
+  return 'Turma prevista';
+}
+function scheduleIsOnDate(item, date) {
+  const day = dateKey(date);
+  return day >= datePart(item.startDate) && day <= datePart(item.endDate);
+}
+
+function scheduleButton(item, className = 'schedule-action') {
+  const full = scheduleIsFull(item);
+  return `<button class="button button-primary button-small ${className}" data-course="${escapeHtml(item.courseName || courseName)}" data-schedule="${escapeHtml(item.id || '')}" ${full ? 'disabled' : ''}>${full ? 'Turma cheia' : 'Escolher turma'} ${icon('arrow-up-right')}</button>`;
+}
+
+function bindScheduleActions() {
+  document.querySelectorAll('.enroll-trigger').forEach((button) => button.addEventListener('click', () => openModal(button.dataset.course || courseName, button.dataset.schedule || '')));
+}
+
+function renderCalendar() {
+  if (!scheduleCalendar || !calendarTitle) return;
+  const year = calendarDate.getFullYear();
+  const month = calendarDate.getMonth();
+  const monthTitle = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' }).format(calendarDate);
+  calendarTitle.textContent = monthTitle.charAt(0).toUpperCase() + monthTitle.slice(1);
+  const firstDayOffset = (new Date(year, month, 1).getDay() + 6) % 7;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const cells = [];
+  for (let index = 0; index < firstDayOffset; index += 1) cells.push('<div class="calendar-day calendar-day--empty" aria-hidden="true"></div>');
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    const date = new Date(year, month, day);
+    const daySchedules = schedules.filter((item) => scheduleIsOnDate(item, date));
+    const startingSchedules = daySchedules.filter((item) => datePart(item.startDate) === dateKey(date));
+    const isToday = dateKey(date) === dateKey(todayStart());
+    const eventMarkup = startingSchedules.map((item) => `<button class="calendar-event enroll-trigger" type="button" data-course="${escapeHtml(item.courseName || courseName)}" data-schedule="${escapeHtml(item.id || '')}" title="${escapeHtml(`${item.courseName || courseName}, ${formatLongRange(item)}`)}" aria-label="Abrir inscrição da Turma ${escapeHtml(item.code)}"><span class="calendar-event__full">Turma ${escapeHtml(item.code)}</span><span class="calendar-event__short">T${escapeHtml(item.code)}</span></button>`).join('');
+    cells.push(`<div class="calendar-day${daySchedules.length ? ' calendar-day--training' : ''}${isToday ? ' calendar-day--today' : ''}" role="gridcell" aria-label="${day} de ${monthTitle}${daySchedules.length ? `, ${daySchedules.length} treinamento${daySchedules.length > 1 ? 's' : ''}` : ''}"><span class="calendar-day__number">${day}</span>${daySchedules.length ? '<span class="calendar-day__marker" aria-hidden="true"></span>' : ''}${eventMarkup}</div>`);
+  }
+  const trailingCells = (7 - (cells.length % 7)) % 7;
+  for (let index = 0; index < trailingCells; index += 1) cells.push('<div class="calendar-day calendar-day--empty" aria-hidden="true"></div>');
+  scheduleCalendar.innerHTML = cells.join('');
+  bindScheduleActions();
+  const dates = schedules.map((item) => parseLocalDate(item.startDate));
+  const minDate = dates.length ? new Date(dates[0].getFullYear(), dates[0].getMonth(), 1) : calendarDate;
+  const maxDate = dates.length ? new Date(dates.at(-1).getFullYear(), dates.at(-1).getMonth(), 1) : calendarDate;
+  calendarPrev.disabled = calendarDate <= minDate;
+  calendarNext.disabled = calendarDate >= maxDate;
+}
+
+function renderUpcomingSchedules() {
+  if (!upcomingScheduleList) return;
+  const today = todayStart();
+  const upcoming = schedules.filter((item) => parseLocalDate(item.endDate) >= today).slice(0, 5);
+  const items = upcoming.length ? upcoming : schedules.slice(0, 5);
+  if (upcomingCount) upcomingCount.textContent = `${items.length} ${items.length === 1 ? 'data' : 'datas'}`;
+  upcomingScheduleList.innerHTML = items.map((item) => `<article class="upcoming-item">
+    <div class="upcoming-item__date"><strong>${String(parseLocalDate(item.startDate).getDate()).padStart(2, '0')}</strong><span>${new Intl.DateTimeFormat('pt-BR', { month: 'short' }).format(parseLocalDate(item.startDate)).replace('.', '')}</span></div>
+    <div class="upcoming-item__content"><div class="upcoming-item__top"><strong>Turma ${escapeHtml(item.code)}</strong><span class="upcoming-status${scheduleIsFull(item) ? ' upcoming-status--full' : ''}">${scheduleStatus(item)}</span></div><p>${formatLongRange(item)}</p><small>Segunda a sexta · ${escapeHtml(item.startTime || '18:30')} às ${escapeHtml(item.endTime || '21:30')}</small>${scheduleButton(item, 'upcoming-enroll-trigger')}</div>
+  </article>`).join('');
+  bindScheduleActions();
+}
 
 function renderSchedules() {
-  scheduleList.innerHTML = schedules.map((item) => {
-    const full = hasLiveScheduleData && Number(item.available) <= 0;
-    const statusText = hasLiveScheduleData
-      ? `${item.filled} de ${item.capacity} vagas preenchidas | ${item.available} disponíveis`
-      : 'Formação a partir de 3 alunos | máximo de 6 participantes';
-    return `<article class="schedule-row ${full ? 'full-row' : ''}">
-      <div class="date-box"><strong class="date-day">${item.code}</strong><span class="date-month">${item.month || ''}<span>${String(item.startDate).slice(0, 4)}</span></span></div>
-      <div class="schedule-course">Turma ${item.code}<small>${formatRange(item)} | segunda a sexta, 18h30 às 21h30</small></div>
-      <div class="availability"><strong>${full ? 'Turma cheia' : 'Turma prevista'}</strong><div class="schedule-status">${statusText}</div></div>
-      <button class="button button-primary button-small schedule-action enroll-trigger" data-course="${courseName}" data-schedule="${item.id}" ${full ? 'disabled' : ''}>${full ? 'Turma cheia' : 'Escolher turma'} ${icon('arrow-up-right')}</button>
-    </article>`;
-  }).join('');
-  document.querySelectorAll('.enroll-trigger').forEach((button) => button.addEventListener('click', () => openModal(button.dataset.course || courseName, button.dataset.schedule || '')));
+  renderCalendar();
+  renderUpcomingSchedules();
 }
 
 async function loadSchedules() {
@@ -76,13 +144,22 @@ async function loadSchedules() {
     const response = await fetch('/api/schedules', { credentials: 'same-origin' });
     if (!response.ok) throw new Error('API indisponível');
     const payload = await response.json();
-    schedules = payload.schedules.map((item) => ({ ...item, code: item.code, month: new Intl.DateTimeFormat('pt-BR', { month: 'short' }).format(new Date(`${datePart(item.startDate)}T12:00:00`)).replace('.', '').toUpperCase() }));
+    schedules = payload.schedules.map((item) => ({ ...item, code: item.code, month: new Intl.DateTimeFormat('pt-BR', { month: 'short' }).format(parseLocalDate(item.startDate)).replace('.', '').toUpperCase() }));
     hasLiveScheduleData = true;
   } catch {
     hasLiveScheduleData = false;
   }
   renderSchedules();
 }
+
+calendarPrev?.addEventListener('click', () => {
+  calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() - 1, 1);
+  renderCalendar();
+});
+calendarNext?.addEventListener('click', () => {
+  calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() + 1, 1);
+  renderCalendar();
+});
 
 function populateCourseOptions() {
   courseField.innerHTML = `<option value="${courseName}">${courseName}</option>`;

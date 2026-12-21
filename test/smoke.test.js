@@ -39,6 +39,8 @@ test('serve o site público e o painel administrativo', async () => {
   const homeHtml = await home.text();
   assert.match(homeHtml, /Técnica Treinamentos/);
   assert.match(homeHtml, /id="trainingAudio"/);
+  assert.match(homeHtml, /id="scheduleCalendar"/);
+  assert.match(homeHtml, /id="upcomingScheduleList"/);
   assert.match(await admin.text(), /Painel administrativo/);
   const portalHtml = await portal.text();
   assert.match(portalHtml, /Área do aluno/);
